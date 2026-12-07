@@ -1860,6 +1860,97 @@ body.travado { overflow: hidden; }
   .filtro { flex: 0 0 auto; }
 }
 
+/* =========================================================
+   MOBILE: fonte mínima de 18px e tudo centralizado
+   ========================================================= */
+@media (max-width: 600px) {
+  body { font-size: 1.125rem; }
+  input, select, textarea, small,
+  .btn, .link-sub, .marca__texto small, .menu a,
+  .menu__cta, .hero__local, .manifesto footer, .pilares dt,
+  .pilares dd, .atuacao__topo .corpo, .indice__desc, .advogado__cargo,
+  .credenciais h3, .credenciais li, .credenciais li span, .diferenciais__lista h3,
+  .diferenciais__lista p, .etapas__n, .etapas h3, .etapas p,
+  .materia time, .materia__tag, .faq__lista summary, .contato__canais span,
+  .contato__canais a, .contato__canais button, .rodape, .rodape h3,
+  .rodape__base, .zap__rotulo, .modal__selo, .modal__lado-conteudo > p:not(.modal__selo):not(.modal__sigilo),
+  .modal__trilha li, .modal__sigilo, .progresso > span:last-child, .opcao__corpo strong,
+  .opcao__corpo small, .chip span, .linha-opcao strong, .linha-opcao small,
+  .campo input, .campo textarea, .campo label, .consentimento,
+  .erro, .btn-voltar, .sucesso > p, .sucesso__resumo,
+  .migalhas, .subtitulo, .citacao footer, .segmentos h3,
+  .etiquetas li, .area-card p, .area-card__link, .para-quem h2,
+  .servicos h3, .servicos p, .linha-tempo span, .reconhecimentos span,
+  .destaque__ler, .filtro, .busca input, .blog__contagem,
+  .post__meta, .post__resumo, .post__leitura, .artigo__cat,
+  .artigo__meta, .artigo__lateral-titulo, #indiceArtigo a, .copiado,
+  .artigo__conteudo, .artigo__conteudo h3, .artigo__conteudo ol li::before, .artigo__aviso,
+  .artigo__cta p, .artigo__navegacao a, .artigo__navegacao span, .canais span,
+  .canais a, .canais button { font-size: 1.125rem; }
+/*CENTRO*/
+  .menu a:not(.menu__cta) { font-size: 1.5rem; }
+
+  /* pequenos títulos acima do texto corrido, para manter a hierarquia */
+  .pilares dt, .credenciais h3, .diferenciais__lista h3, .etapas h3, .segmentos h3,
+  .servicos h3, .artigo__conteudo h3 { font-size: 1.25rem; }
+
+  /* ---------- tudo centralizado ---------- */
+  body, .indice__item, .contato__canais a, .contato__canais button,
+  .canais a, .canais button, .sucesso__resumo, .artigo__meta,
+  .artigo__navegacao .proximo { text-align: center; }
+
+  .titulo, .corpo, .hero__lead, .indice__desc, .advogado__texto, .diferenciais__lista p,
+  .materia h3, .faq__lista details > div > p, .contato .corpo, .rodape__marca p,
+  .pagina-topo__sub, .intro-grande, .modos p, .faixa-cta p, .area-card p,
+  .perfil__conteudo > *, .destaque p, .artigo__sub, .atuacao__topo .corpo,
+  .rodape__marca img, .marca-rodape { margin-inline: auto; }
+
+  .blog__ferramentas { align-items: stretch; flex-wrap: nowrap; }
+  .filtros { min-width: 0; }
+  .atuacao__topo, .midia__topo, .secao__topo, .faixa-cta__inner {
+    flex-direction: column; align-items: center; gap: 1.5rem;
+  }
+  .materia, .area-card, .linha-tempo li, .reconhecimentos li,
+  .rodape nav, .rodape__grid > div:last-child, .rodape__base, .artigo__lateral,
+  .menu { align-items: center; }
+  .rodape__social, .rodape__base p:last-child, .etiquetas, .post__meta, .opcoes--chips,
+  .artigo__compartilhar > div, .canais li > div, .migalhas--esq, .progresso,
+  .consentimento, .local { justify-content: center; }
+
+  .indice__item { grid-template-columns: 1fr; justify-items: center; }
+  .indice__nome, .indice__desc { grid-column: 1; }
+  .indice__abrir { grid-column: 1; grid-row: 3; margin-top: .4rem; }
+
+  .diferenciais__lista article { grid-template-columns: 1fr; justify-items: center; row-gap: .75rem; }
+  .etapas__n { margin-inline: auto; }
+  .pilares.pilares--4 > div:nth-child(n) + div { padding-left: 0; border-left: 0; }
+  .contato__canais li, .canais li { justify-items: center; }
+  .faq__lista summary { flex-direction: column; justify-content: center; gap: .9rem; text-align: center; }
+  .rodape__base p:last-child { flex-direction: column; align-items: center; gap: .5rem; }
+  .sucesso__resumo dt { margin-top: .35rem; }
+  .artigo__cta { align-items: center; text-align: center; }
+  .local { text-align: center; }
+
+  /* formulário */
+  .etapa legend { width: 100%; text-align: center; padding-inline: 0; }
+  .opcao__corpo { display: flex; flex-direction: column; align-items: center; text-align: center; gap: .3rem; }
+  .opcao__corpo svg { margin: 0 0 .2rem; }
+  .linha-opcao > span, .consentimento { text-align: center; }
+  /* rótulo fixo acima do campo, em 18px (o rótulo flutuante encolheria para 14px) */
+  .campo { display: flex; flex-direction: column-reverse; gap: .45rem; }
+  .campo label, .campo input:focus + label, .campo input:not(:placeholder-shown) + label,
+  .campo textarea:focus + label, .campo textarea:not(:placeholder-shown) + label {
+    position: static; transform: none; text-align: center;
+  }
+  .campo input, .campo textarea { padding: .85rem 1.1rem; text-align: center; }
+  .navegacao { gap: 1rem; }
+
+  /* leitura longa fica alinhada à esquerda, que é mais confortável de ler */
+  .artigo__conteudo > p, .artigo__conteudo > ul, .artigo__conteudo > ol,
+  .artigo__conteudo > h2, .artigo__conteudo > h3,
+  .texto-legal p, .texto-legal ul, .texto-legal ol, .texto-legal h2, .texto-legal h3 { text-align: left; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
   .manifesto__frase .p { opacity: 1; }
