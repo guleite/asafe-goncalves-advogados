@@ -45,17 +45,6 @@
   });
   $$("a, button", menu).forEach(el => el.addEventListener("click", fecharMenu));
 
-  /* ---------- Link ativo no menu ---------- */
-  const secoes = $$("main section[id]");
-  const links = $$(".menu a");
-  const obsSecao = new IntersectionObserver(entradas => {
-    entradas.forEach(e => {
-      if (!e.isIntersecting) return;
-      links.forEach(a => a.classList.toggle("atual", a.getAttribute("href") === "#" + e.target.id));
-    });
-  }, { rootMargin: "-45% 0px -50% 0px" });
-  secoes.forEach(s => obsSecao.observe(s));
-
   /* ---------- Revelações pontuais ---------- */
   const obsRevelar = new IntersectionObserver(entradas => {
     entradas.forEach(e => {
@@ -97,7 +86,7 @@
 
   /* ---------- Áreas: prévia que segue o cursor ---------- */
   const previa = $("#previa");
-  const previaImg = $("img", previa);
+  const previaImg = previa ? $("img", previa) : null;
   const indice = $("#indice");
   if (previa && indice && matchMedia("(hover: hover) and (min-width: 921px)").matches) {
     let alvoX = 0, alvoY = 0, x = 0, y = 0, rot = 0, ativo = false, raf;
@@ -128,13 +117,6 @@
     // pré-carrega as imagens
     $$(".indice__item", indice).forEach(i => { const im = new Image(); im.src = i.dataset.img; });
   }
-
-  // Clique numa área abre o atendimento com o assunto já marcado
-  $$(".indice__item").forEach(item => item.addEventListener("click", () => {
-    const radio = $(`#formAtendimento input[name="area"][value="${item.dataset.area}"]`);
-    if (radio) radio.checked = true;
-    document.dispatchEvent(new CustomEvent("abrir-atendimento"));
-  }));
 
   /* ---------- FAQ com animação de altura ---------- */
   $$(".faq__lista details").forEach(d => {
@@ -189,7 +171,16 @@
     if (ultimoFoco) ultimoFoco.focus({ preventScroll: true });
   };
   document.addEventListener("abrir-atendimento", abrirModal);
-  $$("[data-abrir-form]").forEach(b => b.addEventListener("click", e => { e.preventDefault(); abrirModal(); }));
+  // Botões com data-area abrem o atendimento com o assunto já marcado
+  const marcarArea = area => {
+    const radio = $$('#formAtendimento input[name="area"]').find(r => r.value === area);
+    if (radio) radio.checked = true;
+  };
+  $$("[data-abrir-form]").forEach(b => b.addEventListener("click", e => {
+    e.preventDefault();
+    if (b.dataset.area) marcarArea(b.dataset.area);
+    abrirModal();
+  }));
   $$("[data-fechar-form]").forEach(b => b.addEventListener("click", fecharModal));
 
   document.addEventListener("keydown", e => {
@@ -366,4 +357,106 @@
   /* ---------- Ano ---------- */
   const ano = $("#ano");
   if (ano) ano.textContent = new Date().getFullYear();
+
+  const semAcento = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+
+  /* =========================================================
+     BLOG: filtro por tema, busca e "carregar mais"
+     ========================================================= */
+  const grade = $("#postsGrade");
+  if (grade && $("#buscaBlog")) {
+    const posts = $$(".post", grade);
+    const filtros = $$(".filtro");
+    const busca = $("#buscaBlog");
+    const contagem = $("#blogContagem");
+    const vazio = $("#blogVazio");
+    const mais = $("#carregarMais");
+    const POR_PAGINA = 6;
+    let tema = "todos", limite = POR_PAGINA;
+
+    const aplicar = () => {
+      const termo = semAcento(busca.value.trim());
+      const visiveis = posts.filter(p =>
+        (tema === "todos" || p.dataset.categoria === tema) &&
+        (!termo || semAcento(p.dataset.busca).includes(termo)));
+      posts.forEach(p => { p.hidden = true; });
+      visiveis.slice(0, limite).forEach((p, i) => {
+        p.hidden = false;
+        p.style.animationDelay = `${Math.min(i, 5) * 60}ms`;
+      });
+      mais.hidden = visiveis.length <= limite;
+      vazio.hidden = visiveis.length > 0;
+      const filtrando = tema !== "todos" || termo;
+      contagem.textContent = filtrando
+        ? `${visiveis.length} ${visiveis.length === 1 ? "artigo encontrado" : "artigos encontrados"}`
+        : "";
+    };
+
+    filtros.forEach(f => f.addEventListener("click", () => {
+      tema = f.dataset.filtro; limite = POR_PAGINA;
+      filtros.forEach(o => { o.classList.toggle("ativo", o === f); o.setAttribute("aria-pressed", String(o === f)); });
+      aplicar();
+    }));
+    busca.addEventListener("input", () => { limite = POR_PAGINA; aplicar(); });
+    mais.addEventListener("click", () => { limite += POR_PAGINA; aplicar(); });
+    $("#limparFiltros").addEventListener("click", () => { busca.value = ""; filtros[0].click(); });
+
+    // Tema vindo do link da categoria no artigo (?tema=...)
+    const inicial = new URLSearchParams(location.search).get("tema");
+    const alvo = inicial && filtros.find(f => f.dataset.filtro === inicial);
+    if (alvo) alvo.click(); else aplicar();
+  }
+
+  /* =========================================================
+     ARTIGO: índice, progresso de leitura e compartilhar
+     ========================================================= */
+  const conteudo = $("#artigoConteudo");
+  if (conteudo) {
+    const lista = $("#indiceArtigo");
+    const titulos = $$(":scope > h2", conteudo);
+    const slug = t => semAcento(t).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    titulos.forEach(h => {
+      h.id = h.id || slug(h.textContent);
+      const li = document.createElement("li");
+      const a = document.createElement("a");
+      a.href = "#" + h.id;
+      a.textContent = h.textContent;
+      li.appendChild(a);
+      lista.appendChild(li);
+    });
+    if (!titulos.length) $(".artigo__indice").hidden = true;
+    const itens = $$("a", lista);
+    const marcar = () => {
+      let atual = titulos[0];
+      titulos.forEach(h => { if (h.getBoundingClientRect().top < innerHeight * .3) atual = h; });
+      itens.forEach(a => a.classList.toggle("ativo", !!atual && a.getAttribute("href") === "#" + atual.id));
+    };
+
+    // Progresso de leitura
+    const barra = $("#leituraBarra");
+    const progressoLeitura = () => {
+      const r = conteudo.getBoundingClientRect();
+      const t = Math.min(1, Math.max(0, (innerHeight * .4 - r.top) / r.height));
+      barra.style.transform = `scaleX(${t.toFixed(4)})`;
+      marcar();
+    };
+    addEventListener("scroll", progressoLeitura, { passive: true });
+    addEventListener("resize", progressoLeitura);
+    progressoLeitura();
+
+    // Compartilhar
+    const url = location.href.split("#")[0];
+    const tituloPagina = $(".artigo__titulo").textContent.trim();
+    $$(".compartilhar").forEach(b => {
+      const rede = b.dataset.rede;
+      if (rede === "whatsapp") b.href = `https://wa.me/?text=${encodeURIComponent(tituloPagina + " " + url)}`;
+      if (rede === "linkedin") b.href = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`;
+      if (rede === "copiar") b.addEventListener("click", async () => {
+        const aviso = $("#copiado");
+        try { await navigator.clipboard.writeText(url); aviso.textContent = "Link copiado"; }
+        catch (err) { aviso.textContent = "Não foi possível copiar o link"; }
+        setTimeout(() => { aviso.textContent = ""; }, 2600);
+      });
+    });
+  }
 })();
