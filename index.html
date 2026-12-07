@@ -8,12 +8,12 @@
   <meta name="theme-color" content="#072B35">
   <meta property="og:title" content="Asafe Gonçalves Advogados">
   <meta property="og:description" content="A advocacia que evolui com a sociedade e com a sua empresa.">
-  <meta property="og:image" content="assets/img/justica-arco.webp">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23072B35'/%3E%3Cpath d='M14 50 A26 26 0 0 1 50 14' fill='none' stroke='%23D2A768' stroke-width='3'/%3E%3Ctext x='32' y='42' font-family='Georgia' font-size='26' text-anchor='middle' fill='%23F7F9F8'%3EA%3C/text%3E%3C/svg%3E">
+  <meta property="og:image" content="assets/img/documentos-escuro.webp">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23072B35'/%3E%3Cpath d='M18 50 H46' stroke='%23D2A768' stroke-width='2.5'/%3E%3Ctext x='32' y='40' font-family='Georgia' font-size='26' text-anchor='middle' fill='%23F7F9F8'%3EA%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;1,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="assets/img/justica-arco.webp">
+  <link rel="preload" as="image" href="assets/img/documentos-escuro.webp">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
@@ -45,65 +45,31 @@
 
     <!-- ============ HERO ============ -->
     <section class="hero" id="inicio">
-      <div class="hero__padrao" aria-hidden="true"></div>
-      <div class="hero__brilho" aria-hidden="true"></div>
+      <div class="hero__foto" aria-hidden="true">
+        <img src="assets/img/documentos-escuro.webp" alt="" width="1920" height="800">
+      </div>
+      <div class="hero__veu" aria-hidden="true"></div>
 
-      <svg class="hero__arcos" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <defs>
-          <linearGradient id="gOuro" x1="0" y1="1" x2="1" y2="0">
-            <stop offset="0" stop-color="#D2A768" stop-opacity="0"/>
-            <stop offset=".45" stop-color="#D2A768" stop-opacity=".55"/>
-            <stop offset="1" stop-color="#F3D9A6" stop-opacity="1"/>
-          </linearGradient>
-          <radialGradient id="gPonto">
-            <stop offset="0" stop-color="#FFF4DC"/>
-            <stop offset=".35" stop-color="#F0CB8A" stop-opacity=".9"/>
-            <stop offset="1" stop-color="#D2A768" stop-opacity="0"/>
-          </radialGradient>
-        </defs>
-        <path id="arcoA" class="arco arco--1" d="M -80 980 C 320 620, 760 260, 1520 120" />
-        <path class="arco arco--2" d="M 180 1000 C 560 700, 980 420, 1520 330" />
-        <path class="arco arco--3" d="M 560 1020 C 900 760, 1180 560, 1520 520" />
-        <circle class="arco__ponto" r="26" fill="url(#gPonto)">
-          <animateMotion dur="11s" repeatCount="indefinite" rotate="auto" keyPoints="0;1" keyTimes="0;1" calcMode="linear">
-            <mpath href="#arcoA"/>
-          </animateMotion>
-        </circle>
-      </svg>
-
-      <div class="hero__grid wrap">
-        <div class="hero__texto">
-          <p class="hero__local">Brasília/DF, com atuação em todo o Brasil</p>
-          <h1 class="hero__titulo">
-            <span class="linha"><span>A advocacia que evolui</span></span>
-            <span class="linha"><span>com a sociedade e com</span></span>
-            <span class="linha"><span>a sua empresa.</span></span>
-          </h1>
-          <p class="hero__lead">Um escritório full service que une conhecimento técnico, visão de negócio e inovação para dar segurança às suas decisões, do planejamento ao contencioso.</p>
-          <div class="hero__acoes">
-            <button class="btn btn--ouro" data-abrir-form>Falar com um advogado</button>
-            <a class="btn btn--linha" href="#atuacao">Ver áreas de atuação</a>
-          </div>
+      <div class="hero__conteudo wrap">
+        <p class="hero__local">Brasília/DF, com atuação em todo o Brasil</p>
+        <h1 class="hero__titulo">
+          <span class="linha"><span>A advocacia que evolui com a sociedade</span></span>
+          <span class="linha"><span>e com a sua empresa.</span></span>
+        </h1>
+        <p class="hero__lead">Um escritório full service que une conhecimento técnico, visão de negócio e inovação para dar segurança às suas decisões, do planejamento ao contencioso.</p>
+        <div class="hero__acoes">
+          <button class="btn btn--ouro" data-abrir-form>Falar com um advogado</button>
+          <a class="btn btn--linha" href="#atuacao">Ver áreas de atuação</a>
         </div>
-
-        <figure class="hero__arco">
-          <div class="arco-moldura" aria-hidden="true"></div>
-          <div class="arco-janela">
-            <img src="assets/img/justica-arco.webp" alt="Mesa de trabalho do escritório com processos, anotações e a estátua da Justiça iluminada" width="1920" height="1080">
-          </div>
-          <figcaption>Complexo Brasil 21, Asa Sul</figcaption>
-        </figure>
       </div>
 
-      <a href="#manifesto" class="hero__rolar" aria-label="Rolar para o conteúdo">
-        <span></span>
-      </a>
+      <a href="#manifesto" class="hero__rolar" aria-label="Rolar para o conteúdo"><span></span></a>
     </section>
 
     <!-- ============ MANIFESTO ============ -->
     <section class="manifesto" id="manifesto">
       <div class="wrap manifesto__inner">
-        <svg class="manifesto__aspas" viewBox="0 0 120 120" aria-hidden="true"><path d="M10 110 A100 100 0 0 1 110 10" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+        <span class="manifesto__fio" aria-hidden="true"></span>
         <blockquote>
           <p class="manifesto__frase" data-palavras>Temos um compromisso ético com nosso país, e de amor com a nossa profissão.</p>
           <footer>Dr. Asafe Silva Gonçalves</footer>
@@ -178,7 +144,7 @@
             <span class="indice__desc">Estruturação societária, acordos de sócios, fusões, aquisições e due diligence.</span>
             <span class="indice__abrir" aria-hidden="true"></span>
           </button></li>
-          <li><button class="indice__item" data-img="assets/img/mesa-justica.webp" data-area="Propriedade Intelectual">
+          <li><button class="indice__item" data-img="assets/img/trabalho.webp" data-area="Propriedade Intelectual">
             <span class="indice__nome">Propriedade Intelectual</span>
             <span class="indice__desc">Registro e proteção de marcas, patentes, softwares e direitos autorais.</span>
             <span class="indice__abrir" aria-hidden="true"></span>
@@ -188,7 +154,7 @@
             <span class="indice__desc">Prevenção e defesa em crimes econômicos, tributários e contra a administração pública.</span>
             <span class="indice__abrir" aria-hidden="true"></span>
           </button></li>
-          <li><button class="indice__item" data-img="assets/img/justica-arco.webp" data-area="Direito Religioso">
+          <li><button class="indice__item" data-img="assets/img/documentos.webp" data-area="Direito Religioso">
             <span class="indice__nome">Direito Religioso</span>
             <span class="indice__desc">Constituição, regularização e governança de organizações religiosas e do terceiro setor.</span>
             <span class="indice__abrir" aria-hidden="true"></span>
@@ -256,7 +222,7 @@
             <p>Atendemos clientes de qualquer lugar do país com a mesma proximidade, de forma ágil e personalizada.</p>
           </article>
           <article>
-            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 38 A20 20 0 0 1 38 10"/><path d="M16 38 A14 14 0 0 1 38 16"/><circle cx="38" cy="38" r="3"/></svg>
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 34l26-26 6 6-26 26H8z"/><path d="M14 28l3 3M19 23l3 3M24 18l3 3M29 13l3 3"/></svg>
             <h3>Atendimento sob medida</h3>
             <p>Cada caso é analisado a partir da sua realidade e das suas necessidades, sem soluções prontas.</p>
           </article>
@@ -361,10 +327,6 @@
 
     <!-- ============ CONTATO ============ -->
     <section class="contato" id="contato">
-      <svg class="contato__arcos" viewBox="0 0 1440 600" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M 300 700 C 700 420, 1100 220, 1500 160" />
-        <path d="M 620 720 C 960 500, 1240 360, 1500 330" />
-      </svg>
       <div class="wrap contato__grid">
         <div>
           <h2 class="contato__titulo">Dúvidas? Fale conosco.</h2>
@@ -446,7 +408,6 @@
     <div class="modal__caixa">
       <aside class="modal__lado">
         <div class="modal__lado-padrao" aria-hidden="true"></div>
-        <svg class="modal__lado-arco" viewBox="0 0 400 600" preserveAspectRatio="none" aria-hidden="true"><path d="M -40 640 C 120 420, 260 220, 460 120"/></svg>
         <div class="modal__lado-conteudo">
           <p class="modal__selo">Atendimento reservado</p>
           <h2 id="modalTitulo">Vamos entender o seu caso</h2>
@@ -470,10 +431,7 @@
         </button>
 
         <div class="progresso" aria-hidden="true">
-          <svg viewBox="0 0 120 64">
-            <path class="progresso__trilho" d="M8 60 A52 52 0 0 1 112 60"/>
-            <path class="progresso__valor" id="progressoValor" d="M8 60 A52 52 0 0 1 112 60"/>
-          </svg>
+          <span class="progresso__trilho"><span class="progresso__valor" id="progressoValor"></span></span>
           <span id="progressoTexto">1 de 4</span>
         </div>
 

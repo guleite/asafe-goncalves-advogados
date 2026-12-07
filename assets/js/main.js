@@ -95,7 +95,7 @@
     parallax();
   }
 
-  /* ---------- Áreas: prévia em arco que segue o cursor ---------- */
+  /* ---------- Áreas: prévia que segue o cursor ---------- */
   const previa = $("#previa");
   const previaImg = $("img", previa);
   const indice = $("#indice");
@@ -104,9 +104,9 @@
     const animar = () => {
       const dx = alvoX - x;
       x += dx * .14; y += (alvoY - y) * .14;
-      rot += (Math.max(-8, Math.min(8, dx * .08)) - rot) * .12;
-      previa.style.setProperty("--x", `${x - 130}px`);
-      previa.style.setProperty("--y", `${y - 360}px`);
+      rot += (Math.max(-3, Math.min(3, dx * .04)) - rot) * .12;
+      previa.style.setProperty("--x", `${x - 150}px`);
+      previa.style.setProperty("--y", `${y - 250}px`);
       previa.style.setProperty("--r", `${rot.toFixed(2)}deg`);
       if (ativo || Math.abs(dx) > .5) raf = requestAnimationFrame(animar);
     };
@@ -173,6 +173,7 @@
 
   const abrirModal = () => {
     ultimoFoco = document.activeElement;
+    const pv = document.getElementById("previa"); if (pv) pv.classList.remove("on");
     modal.hidden = false;
     document.body.classList.add("travado");
     requestAnimationFrame(() => requestAnimationFrame(() => modal.classList.add("aberto")));
